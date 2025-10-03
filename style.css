@@ -1,0 +1,292 @@
+/* === GLOBAL SETUP & MODERN RESETS === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0D0C1D;
+    --primary-purple: #8A2BE2;
+    --accent-teal: #00F5D4;
+    --glow-color: rgba(138, 43, 226, 0.5);
+    --text-light: #F0F0F0;
+    --text-grey: #a9a9a9;
+    --bg-light-dark: #19182A;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevents horizontal scroll from animations */
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* === ANIMATION KEYFRAMES === */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* === REUSABLE & UPGRADED BUTTON STYLES === */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--primary-purple), #5e33d1);
+    color: white;
+    box-shadow: 0 4px 15px var(--glow-color);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--glow-color);
+}
+
+.btn-large {
+    padding: 15px 30px;
+    font-size: 1rem;
+}
+
+
+/* === NAVIGATION BAR === */
+.navbar {
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    background: rgba(13, 12, 29, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.navbar nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    color: var(--text-grey);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.navbar nav a:hover {
+    color: var(--accent-teal);
+}
+
+/* === HERO SECTION WITH ANIMATED GRADIENT === */
+.hero {
+    position: relative;
+    padding-top: 180px;
+    padding-bottom: 120px;
+    text-align: center;
+    background: linear-gradient(315deg, var(--bg-dark), #1d1b36, var(--bg-dark));
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+}
+
+.hero h1 {
+    font-size: 3.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero .subtitle {
+    font-size: 1.2rem;
+    color: var(--text-grey);
+    max-width: 600px;
+    margin: 0 auto 30px;
+    animation: fadeInUp 1s ease-out 0.2s;
+    animation-fill-mode: both;
+}
+
+.hero .btn, .hero .cta-note {
+    animation: fadeInUp 1s ease-out 0.4s;
+    animation-fill-mode: both;
+}
+
+.hero .cta-note {
+    display: block;
+    margin-top: 10px;
+    color: var(--text-grey);
+    font-size: 0.9rem;
+}
+
+/* === PROBLEM SECTION WITH GLASSMORPHISM CARDS === */
+.problem {
+    padding: 100px 0;
+    background-color: var(--bg-light-dark);
+    text-align: center;
+}
+
+.problem h2, .solution h2, .final-cta h2 {
+    font-size: 2.8rem;
+    margin-bottom: 50px;
+    animation: fadeInUp 1s;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 1s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: var(--accent-teal);
+    font-size: 1.2rem;
+}
+
+/* === SOLUTION SECTION === */
+.solution {
+    padding: 100px 0;
+}
+
+.solution-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    animation: fadeInUp 1s;
+}
+
+.solution-text { flex: 1; }
+.solution-visual { flex: 1; text-align: center; }
+
+.solution-visual img {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 25px var(--glow-color)); /* Adds a nice glow to the mockup */
+}
+
+.feature { margin-bottom: 30px; }
+
+.feature h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+/* === FINAL CTA === */
+.final-cta {
+    padding: 80px 0;
+    text-align: center;
+    background-color: var(--bg-light-dark);
+}
+
+.final-cta p {
+    color: var(--text-grey);
+    margin-bottom: 30px;
+}
+
+.waitlist-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    animation: fadeInUp 1s;
+}
+
+.waitlist-form input {
+    padding: 15px;
+    width: 300px;
+    border-radius: 8px;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.waitlist-form input:focus {
+    outline: none;
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 15px rgba(0, 245, 212, 0.3);
+}
+
+/* === FOOTER === */
+.footer {
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--bg-light-dark);
+}
+
+.footer p { color: var(--text-grey); }
+
+.footer .disclaimer {
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+
+/* === BASIC RESPONSIVENESS === */
+@media (max-width: 768px) {
+    .navbar .container { flex-direction: column; gap: 15px; }
+    .hero h1 { font-size: 2.8rem; }
+    .problem h2, .solution h2, .final-cta h2 { font-size: 2.2rem; }
+    .solution-content { flex-direction: column-reverse; }
+    .waitlist-form { flex-direction: column; align-items: center; }
+    .waitlist-form input { width: 100%; max-width: 300px;}
+}
